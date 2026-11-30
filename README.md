@@ -12,11 +12,13 @@ Clickable prototype of the ORX back-office for Utah County Clerk & Auditor, buil
 | `e-register-verify.html` | Placeholder ("Design in progress"); redirects into `shell.html` when opened alone |
 | `login.dc.html` | Log in, forgot password, code check, new password, success |
 | `dashboard.dc.html` | Dashboard with date-range picker and live stat cards |
-| `certificate-orders.dc.html` | Certificate Orders with per-column checkbox filters and sorting. Click a row for the order detail view (order and customer details, collapsible certificate / spouses / witnesses / officiant sections, mailing information or digital recipients, activity timeline), a certificate preview modal and a revoke flow |
+| `certificate-orders.dc.html` | Certificate Orders with per-column checkbox filters and sorting. Click a row for Certificate Details (Document Details, Customer Details, mailing or digital recipients, an Activity stepper). The header actions (View Certificate, Download Delivery Form for paper orders, and Revoke Certificate in the ⋯ menu) come from `PageActions.dc.html`. View Certificate opens a two-pane review modal: collapsible details on the left, a pannable and zoomable certificate preview on the right |
 | `apostille-queue.dc.html` | Apostille Queue: affirm signature, select, process, snooze (menu follows the default in Platform Settings). Tabs for Order Queue and Processed Batches, each with search and per-column filters. Click an order to open it, or a batch to open its overview |
-| `batch-order.dc.html` | Order Overview for a processed batch: batch details and a paginated sub-orders table (format and status match Certificate Details). Opens from a batch in Processed Batches (`batch-order.dc.html#<batch id>`); not in the sidebar |
+| `batch-order.dc.html` | Order Overview for a processed batch: batch details and a paginated sub-orders table (format and status match Certificate Details). Shows "Download All Delivery Forms (N)" when the batch has paper orders. Opens from a batch in Processed Batches (`batch-order.dc.html#<batch id>`); not in the sidebar |
 | `reports-reconciliation.dc.html` | Reports & Reconciliation with per-column filters and CSV export |
 | `audit-log.dc.html` | Audit Log with expandable rows and CSV export |
+| `PageActions.dc.html` | Reusable page-actions row: one primary button, secondary buttons, and a ⋯ More actions menu (keyboard accessible) with destructive actions that open a Keep / confirm dialog |
+| `email-certificate-digital.html`, `email-certificate-paper.html` | Send-ready HTML emails (600px, inline styles) telling a couple their digital or paper marriage certificate is ready. Replace the sample names, links and contact address before sending |
 | `settings.dc.html` | Platform Settings (queue defaults, notifications) |
 | `profile.dc.html` | My Profile (personal details, security, sessions) |
 

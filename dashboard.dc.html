@@ -73,9 +73,7 @@ table>tbody:first-of-type>tr:first-child{border-top:0!important}
     <h1 style="margin:0;font-size:2rem;line-height:1.2;font-weight:600;color:#181D27">Dashboard</h1>
     <p style="margin:8px 0 0;font-size:1rem;color:#495057"><time datetime="2026-11-16">Monday, November 16, 2026</time></p>
     <div style="margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
-      <div role="group" aria-label="Date range" style="display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--ax-gray-200);border-radius:12px">
-        <sc-for list="{{ ranges }}" as="r" hint-placeholder-count="5"><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Button" variant="{{ r.v }}" aria-pressed="{{ r.pressed }}" onClick="{{ r.pick }}" hint-size="auto,40px">{{ r.label }}</x-import></sc-for>
-      </div>
+      <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Tabs" tabs="{{ rangeTabs }}" value="{{ rangeTab }}" onChange="{{ setRangeTab }}" type="button-border" hint-size="auto,48px"></x-import>
       <div style="position:relative">
         <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Button" id="picker-btn" variant="secondary" size="lg" aria-haspopup="dialog" aria-expanded="{{ pickerOpen }}" aria-controls="picker" onClick="{{ togglePicker }}" hint-size="auto,44px"><svg style="margin-right:10px;flex:0 0 auto" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M17.5 8.33341H2.5M13.3333 1.66675V5.00008M6.66667 1.66675V5.00008M6.5 18.3334H13.5C14.9001 18.3334 15.6002 18.3334 16.135 18.0609C16.6054 17.8212 16.9878 17.4388 17.2275 16.9684C17.5 16.4336 17.5 15.7335 17.5 14.3334V7.33341C17.5 5.93328 17.5 5.23322 17.2275 4.69844C16.9878 4.22803 16.6054 3.84558 16.135 3.6059C15.6002 3.33341 14.9001 3.33341 13.5 3.33341H6.5C5.09987 3.33341 4.3998 3.33341 3.86502 3.6059C3.39462 3.84558 3.01217 4.22803 2.77248 4.69844C2.5 5.23322 2.5 5.93328 2.5 7.33341V14.3334C2.5 15.7335 2.5 16.4336 2.77248 16.9684C3.01217 17.4388 3.39462 17.8212 3.86502 18.0609C4.3998 18.3334 5.09987 18.3334 6.5 18.3334Z" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#A4A7AE"></path></svg>{{ rangeLabel }}</x-import>
         <sc-if value="{{ pickerOpen }}" hint-placeholder-val="{{ false }}"><div id="picker" role="dialog" aria-label="Choose date range" tabindex="-1" onClick="{{ stop }}" style="position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:21.5rem;max-width:calc(100vw - 32px);background:#fff;border-radius:16px;box-shadow:var(--ax-shadow-2xl),0 0 0 1px rgba(10,13,18,.05);animation:orxIn 180ms ease-out both;outline:none">
@@ -195,7 +193,7 @@ class Component extends DCLogic {
   pick(i) {
     const s = this.state, TD = this.D(2026, 10, 16), day = 864e5;
     if (i === 0) { if (!s.open) setTimeout(() => { const el = document.getElementById('picker'); if (el) el.focus(); }, 60); } if (i === 0) return this.setState({ open: !s.open, dStart: s.start, dEnd: s.end, vy: new Date(s.start).getFullYear(), vm: new Date(s.start).getMonth() });
-    const back = [0, 364, 29, 6, 1][i];
+    const back = [0, 364, 29, 6, 0][i];
     this.setState({ preset: i, start: TD - back * day, end: TD, open: false }); this.load(650);
   }
   renderVals() {
@@ -227,7 +225,7 @@ class Component extends DCLogic {
     }
     const quick = [['Last week', 6], ['Last month', 29], ['Last year', 364]].map(([label, b]) => ({ label, go: e => { e.stopPropagation(); this.setState({ dStart: TD - b * 864e5, dEnd: TD, vy: 2026, vm: 10 }); } }));
     const step = n => e => { e.stopPropagation(); const d = new Date(s.vy, s.vm + n, 1); this.setState({ vy: d.getFullYear(), vm: d.getMonth() }); };
-    const ok = s.dStart != null && s.dEnd != null;
+    const ok = s.dStart != null;
     const ch = dd.charts, tp = s.tip, setTip = (k, i) => () => this.setState(q => ({ tip: Object.assign({}, q.tip, { [k]: i }) })), cl = v => Math.min(88, Math.max(12, v)) + '%';
     const my = v => 250 - v / ch.mymax * 230, mi = tp.m, di = tp.d, mm = mi >= 0 ? ch.months[mi] : null, bb = di >= 0 ? ch.bk[di] : null;
     const pP = ch.months.map(m => [m.x, my(m.paper)]), pD = ch.months.map(m => [m.x, my(m.digital)]), lP = this.smooth(pP), lD = this.smooth(pD), cap = ' L664 250 L84 250 Z';
@@ -267,13 +265,14 @@ class Component extends DCLogic {
       navBottom: mkNav([['bi bi-gear', 'Platform Settings']]),
       menuOpen: s.menu, toggleMenu: e => { e.stopPropagation(); this.setState({ menu: !s.menu, open: false }); },
       loading: s.loading, ready: !s.loading, skel4: [1, 2, 3, 4],
+      rangeTabs: [4, 3, 2].map(i => ({ label: labels[i] })), rangeTab: [4, 3, 2].includes(s.preset) ? labels[s.preset] : '', setRangeTab: v => { const i = [4, 3, 2].find(i => labels[i] === v); if (i !== undefined) this.pick(i); },
       ranges: [4, 3, 2].map(i => ({ label: labels[i], v: s.preset === i ? 'secondary' : 'tertiary', pressed: s.preset === i, pick: e => { e.stopPropagation(); this.pick(i); } })),
-      rangeLabel: this.fmt(s.start) + ' – ' + this.fmt(s.end), togglePicker: e => { e.stopPropagation(); this.pick(0); },
+      rangeLabel: s.start === s.end ? this.fmt(s.start) : this.fmt(s.start) + ' – ' + this.fmt(s.end), togglePicker: e => { e.stopPropagation(); this.pick(0); },
       pickerOpen: s.open, stop: e => e.stopPropagation(), monthTitle: M[s.vm] + ' ' + s.vy, prevM: step(-1), nextM: step(1),
-      inStart: s.dStart ? this.fmt(s.dStart) : 'Start date', inEnd: s.dEnd ? this.fmt(s.dEnd) : 'End date', quick, cells,
+      inStart: s.dStart ? this.fmt(s.dStart) : 'Start date', inEnd: s.dEnd ? this.fmt(s.dEnd) : (s.dStart ? 'Same day' : 'End date'), quick, cells,
       notOk: !ok, expanded: !c, liveMsg: s.loading ? 'Loading dashboard data' : 'Dashboard updated for ' + this.fmt(s.start) + ' to ' + this.fmt(s.end), skip: e => { e.preventDefault(); const m = document.getElementById('main-content'); if (m) m.focus(); },
       cancel: e => { e.stopPropagation(); this.setState({ open: false }); },
-      apply: e => { e.stopPropagation(); if (!ok) return; this.setState({ preset: 0, start: Math.min(s.dStart, s.dEnd), end: Math.max(s.dStart, s.dEnd), open: false }); this.load(650); },
+      apply: e => { e.stopPropagation(); if (!ok) return; const e2 = s.dEnd != null ? s.dEnd : s.dStart; this.setState({ preset: 0, start: Math.min(s.dStart, e2), end: Math.max(s.dStart, e2), open: false }); this.load(650); },
       stats: dd.stats, orders: dd.orders, batches: dd.batches
     };
   }

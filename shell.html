@@ -95,7 +95,7 @@ if(mq.addEventListener)mq.addEventListener('change',fit);if(mq.matches)setC(true
 tg.onclick=function(){menu.classList.remove('o');setC(!app.classList.contains('c'))};
 function mark(p){if(p==='batch-order.dc.html')p='apostille-queue.dc.html';document.querySelectorAll('[data-p]').forEach(function(a){if(a.dataset.p===p&&a.closest('nav'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});document.title=(T[p]||'')+' — OfficialRecordsXpress'}
 /* Navigation: active item + URL hash update synchronously on click; content loads in the hidden frame, then cross-fades. */
-function go(p,push,hash){if(!T[p])p='dashboard.dc.html';if(p===page){if(hash)try{F[cur].contentWindow.location.hash=hash}catch(e){}return}page=p;mark(p);if(push!==false)history.pushState(null,'','#'+p);
+function go(p,push,hash){if(!T[p])p='dashboard.dc.html';if(p===page){if(hash)try{F[cur].contentWindow.location.hash=hash}catch(e){}else try{F[cur].contentWindow.postMessage({orxReset:1},'*')}catch(e){}return}page=p;mark(p);if(push!==false)history.pushState(null,'','#'+p);
  var id=++seq,next=F[1-cur],prev=F[cur];bar.classList.add('l');
  next.onload=function(){if(id!==seq)return;try{next.contentWindow.scrollTo(0,0)}catch(e){}
   next.classList.add('on');next.removeAttribute('aria-hidden');prev.classList.remove('on');prev.setAttribute('aria-hidden','true');cur=1-cur;bar.classList.remove('l');
