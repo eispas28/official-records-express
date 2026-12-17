@@ -110,6 +110,7 @@ document.addEventListener('click',function(){menu.classList.remove('o');ub.setAt
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('o')){menu.classList.remove('o');ub.focus()}});
 window.addEventListener('message',function(e){if(e.data&&e.data.orxNav)go(e.data.orxNav)});
 window.addEventListener('popstate',function(){page=null;go(location.hash.slice(1),false)});
+document.addEventListener('keydown',function(e){if((e.metaKey||e.ctrlKey)&&e.shiftKey&&(e.code==='KeyP'||String(e.key).toLowerCase()==='p')){e.preventDefault();try{F[cur].contentWindow.postMessage({orxPreview:1},'*')}catch(x){}}},true);
 go(location.hash.slice(1)||'dashboard.dc.html',false);
 })();
 </script>
