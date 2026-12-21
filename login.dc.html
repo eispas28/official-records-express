@@ -22,7 +22,7 @@
 <style>
 *{box-sizing:border-box}html{scroll-padding-top:6rem}body{margin:0;background:#FAFBFC;font-family:var(--ax-font-base);color:var(--ax-gray-900)}
 a{color:var(--ax-sea-depths);text-decoration:underline;text-underline-offset:2px}a:hover{color:#083D41}
-a:focus-visible,button:focus-visible,.ax-btn:focus-visible{outline:3px solid #0D5257;outline-offset:2px}
+:is(a,button):not([class*="ax-"]):focus-visible{outline:2px solid #2A9AA1;outline-offset:2px}
 footer a:focus-visible{outline-color:#fff}
 .ax-input-wrap:focus-within{outline:2px solid #0D5257;outline-offset:2px}
 input.ax-input:focus-visible{outline:none!important}

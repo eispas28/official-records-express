@@ -29,17 +29,18 @@
       <sc-if value="{{ open }}" hint-placeholder-val="{{ false }}">
         <div id="pa-menu" role="menu" tabindex="-1" aria-label="More actions" onKeyDown="{{ menuKey }}" style="position:absolute;left:{{ mLeft }};right:{{ mRight }};top:calc(100% + 6px);z-index:40;min-width:16rem;max-width:min(22rem,calc(100vw - 2rem));padding:6px;background:#fff;border:1px solid var(--ax-border-subtle,#E9ECEF);border-radius:10px;box-shadow:var(--ax-shadow-md);outline:none">
           <sc-for list="{{ more }}" as="m" hint-placeholder-count="2">
-            <button type="button" role="menuitem" tabindex="-1" aria-disabled="{{ m.disabled }}" aria-describedby="{{ m.descId }}" onClick="{{ m.run }}" style="display:flex;align-items:flex-start;gap:10px;width:100%;min-height:44px;padding:10px 12px;border:0;border-radius:6px;background:transparent;font:500 15px/1.4 Roboto,sans-serif;color:{{ m.color }};text-align:left;cursor:{{ m.cursor }}" style-hover="background:#F1F3F4" style-focus="background:#F1F3F4;outline:3px solid #0D5257;outline-offset:-3px"><sc-if value="{{ m.hasIcon }}" hint-placeholder-val="{{ false }}"><i class="{{ m.icon }}" aria-hidden="true" style="margin-top:2px"></i></sc-if><span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span>{{ m.label }}</span><sc-if value="{{ m.hasReason }}" hint-placeholder-val="{{ false }}"><span id="{{ m.descId }}" style="font-size:13px;font-weight:400;color:#495057">{{ m.reason }}</span></sc-if></span></button>
+            <button type="button" role="menuitem" tabindex="-1" aria-disabled="{{ m.disabled }}" aria-describedby="{{ m.descId }}" onClick="{{ m.run }}" style="display:flex;align-items:flex-start;gap:10px;width:100%;min-height:44px;padding:10px 12px;border:0;border-radius:6px;background:transparent;font:500 15px/1.4 Roboto,sans-serif;color:{{ m.color }};text-align:left;cursor:{{ m.cursor }}" style-hover="background:#F1F3F4" style-focus="background:#F1F3F4;outline:2px solid #2A9AA1;outline-offset:-2px"><sc-if value="{{ m.hasIcon }}" hint-placeholder-val="{{ false }}"><i class="{{ m.icon }}" aria-hidden="true" style="margin-top:2px"></i></sc-if><span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span>{{ m.label }}</span><sc-if value="{{ m.hasReason }}" hint-placeholder-val="{{ false }}"><span id="{{ m.descId }}" style="font-size:13px;font-weight:400;color:#495057">{{ m.reason }}</span></sc-if></span></button>
           </sc-for>
         </div>
       </sc-if>
     </div>
   </sc-if>
-  <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Modal" open="{{ dlgOpen }}" onClose="{{ closeDlg }}" title="{{ dlgTitle }}" width="520" footer="{{ footer }}" hint-size="0,0">
+  <x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Modal" open="{{ dlgOpen }}" onClose="{{ closeDlg }}" title="{{ dlgTitle }}" width="{{ 480 }}" footer="{{ footer }}" hint-size="0,0">
     <div style="display:flex;flex-direction:column;gap:16px;padding:4px">
       <p style="margin:0;font-size:16px;line-height:1.5;color:#212529">{{ dlgText }}</p>
       <sc-if value="{{ hasReasons }}" hint-placeholder-val="{{ false }}">
         <div><label for="pa-reason" style="display:block;margin-bottom:6px;font-size:14px;font-weight:500;color:#212529">Reason</label><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Select" id="pa-reason" value="{{ reasonVal }}" onChange="{{ setReason }}" hint-size="100%,44px"><option value="">Select a reason</option><sc-for list="{{ reasonOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o }}">{{ o }}</option></sc-for></x-import></div>
+        <sc-if value="{{ isOther }}" hint-placeholder-val="{{ false }}"><div><label for="pa-other" style="display:block;margin-bottom:6px;font-size:14px;font-weight:500;color:#212529">Specify reason</label><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Input" id="pa-other" type="text" value="{{ otherVal }}" onChange="{{ setOther }}" placeholder="Enter the reason" hint-size="100%,44px"></x-import></div></sc-if>
         <div><label for="pa-note" style="display:block;margin-bottom:6px;font-size:14px;font-weight:500;color:#212529">Note (optional)</label><x-import component-from-global-scope="ApostilleXpressDesignSystem_141fbe.Textarea" id="pa-note" rows="3" value="{{ noteVal }}" onChange="{{ setNote }}" hint-size="100%,88px"></x-import></div>
       </sc-if>
     </div>
@@ -48,7 +49,7 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:60},&quot;actions&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;{label:string,icon?:string,primary?:boolean,menu?:boolean,destructive?:boolean,disabled?:boolean,reason?:string,hidden?:boolean,onClick?:()=&gt;void,confirm?:{title:string,text:string,confirmLabel?:string,keepLabel?:string,reasons?:string[]},onConfirm?:(r:{reason:string,note:string})=&gt;void}[]&quot;}}">
 class Component extends DCLogic {
-  state = { open: false, right: false, dlg: null, reason: '', note: '' };
+  state = { open: false, right: false, dlg: null, reason: '', note: '', other: '' };
   componentDidMount() {
     this._doc = () => { if (this.state.open) this.setState({ open: false }); };
     document.addEventListener('click', this._doc);
@@ -76,7 +77,7 @@ class Component extends DCLogic {
     }
   }
   list() { return (this.props.actions || []).filter(a => a && !a.hidden); }
-  closeDlg() { this.setState({ dlg: null, reason: '', note: '' }); }
+  closeDlg() { this.setState({ dlg: null, reason: '', note: '', other: '' }); }
   focusItem(i) { const m = document.getElementById('pa-menu'); if (!m) return; const it = m.querySelectorAll('[role="menuitem"]'); if (it.length) it[(i + it.length) % it.length].focus(); }
   closeMenu(ret) { this.setState({ open: false }); if (ret) setTimeout(() => { const b = document.getElementById('pa-more'); if (b) b.focus(); }, 0); }
   renderVals() {
@@ -86,13 +87,13 @@ class Component extends DCLogic {
     const visible = all.filter(a => !isMenu(a)).map(a => { let v = 'secondary'; if (a.primary && !primary) { primary = true; v = 'primary'; } return { label: a.label, icon: a.icon || '', hasIcon: !!a.icon, variant: v, onClick: a.onClick }; });
     const more = all.filter(isMenu).map((a, i) => ({
       label: a.label, icon: a.icon || '', hasIcon: !!a.icon, disabled: !!a.disabled, hasReason: !!(a.disabled && a.reason), reason: a.reason || '', descId: 'pa-d' + i,
-      color: a.disabled ? '#6C757D' : a.destructive ? '#B42318' : '#212529', cursor: a.disabled ? 'not-allowed' : 'pointer',
+      color: a.disabled ? '#495057' : a.destructive ? '#B42318' : '#212529', cursor: a.disabled ? 'not-allowed' : 'pointer',
       run: e => { if (a.disabled) { e.preventDefault(); return; } this.setState({ open: false }); if (a.confirm) { this.setState({ dlg: a, reason: '', note: '' }); } else { setTimeout(() => { const b = document.getElementById('pa-more'); if (b) b.focus(); }, 0); if (a.onClick) a.onClick(e); } }
     }));
     const d = s.dlg, cf = (d && d.confirm) || {}, B = window.ApostilleXpressDesignSystem_141fbe.Button, hasR = !!(cf.reasons && cf.reasons.length);
     const footer = d ? React.createElement('div', { style: { display: 'flex', gap: 12, justifyContent: 'flex-end', width: '100%', flexWrap: 'wrap' } },
       React.createElement(B, { variant: 'secondary', size: 'lg', 'data-pa': 'keep', onClick: () => this.closeDlg() }, cf.keepLabel || 'Keep'),
-      React.createElement(B, { variant: 'primary', destructive: true, size: 'lg', disabled: hasR && !s.reason, onClick: () => { const r = { reason: s.reason, note: s.note }; this.closeDlg(); if (d.onConfirm) d.onConfirm(r); } }, cf.confirmLabel || d.label)) : null;
+      React.createElement(B, { variant: 'primary', destructive: true, size: 'lg', disabled: hasR && (!s.reason || (s.reason === 'Other' && !s.other.trim())), onClick: () => { const r = { reason: s.reason === 'Other' ? 'Other: ' + s.other.trim() : s.reason, note: s.note }; this.closeDlg(); if (d.onConfirm) d.onConfirm(r); } }, cf.confirmLabel || d.label)) : null;
     return {
       visible, more, hasMore: more.length > 0, open: s.open, stop: e => e.stopPropagation(),
       mLeft: s.right ? 'auto' : '0', mRight: s.right ? '0' : 'auto',
@@ -108,7 +109,7 @@ class Component extends DCLogic {
         else if (e.key === 'Tab') { this.closeMenu(false); }
       },
       dlgOpen: !!d, closeDlg: () => this.closeDlg(), dlgTitle: cf.title || '', dlgText: cf.text || '', footer,
-      hasReasons: hasR, reasonOpts: cf.reasons || [], reasonVal: s.reason, setReason: e => this.setState({ reason: e.target.value }), noteVal: s.note, setNote: e => this.setState({ note: e.target.value })
+      hasReasons: hasR, reasonOpts: cf.reasons || [], reasonVal: s.reason, setReason: e => this.setState({ reason: e.target.value }), isOther: s.reason === 'Other', otherVal: s.other, setOther: e => this.setState({ other: e.target.value }), noteVal: s.note, setNote: e => this.setState({ note: e.target.value })
     };
   }
 }
