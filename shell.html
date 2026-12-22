@@ -57,7 +57,7 @@ iframe.on{opacity:1;pointer-events:auto}
 <div id="app">
   <aside aria-label="Sidebar">
     <div class="hdr">
-      <div class="brand"><img src="assets/orx-wordmark-color.svg" alt="OfficialRecordsXpress"><div>Utah County Clerk &amp; Auditor</div></div>
+      <div class="brand"><img src="assets/orx-wordmark-color.svg" alt="OfficialRecordsXpress"><div>Utah County Marriage Licenses</div></div>
       <img class="mark" src="assets/orx-mark-color.svg" alt="ORX">
       <button class="tg" id="tg" type="button" data-tip="Collapse navigation" aria-label="Collapse navigation" aria-expanded="true"><i class="bi bi-layout-sidebar"></i></button>
     </div>
@@ -69,7 +69,7 @@ iframe.on{opacity:1;pointer-events:auto}
         <a class="it" href="profile.dc.html" data-p="profile.dc.html"><i class="bi bi-person"></i><span style="opacity:1;position:static;width:auto;pointer-events:auto">My Profile</span></a>
         <a class="it" href="login.dc.html" id="out" style="border-top:1px solid #E9ECEF;border-radius:0 0 8px 8px"><i class="bi bi-box-arrow-right"></i><span style="opacity:1;position:static;width:auto;pointer-events:auto">Log Out</span></a>
       </div>
-      <button class="ub" id="ub" type="button" aria-expanded="false" data-tip="Olivia Rhye · Account menu" aria-label="Account menu, Olivia Rhye, Agency Admin"><span class="av">OR</span><span class="who">Olivia Rhye<small>Agency Admin</small></span></button>
+      <button class="ub" id="ub" type="button" aria-expanded="false" data-tip="Olivia Rhye · Account menu" aria-label="Account menu, Olivia Rhye, Administrator"><span class="av">OR</span><span class="who">Olivia Rhye<small>Administrator</small></span></button>
     </div>
   </aside>
   <main>
@@ -93,9 +93,9 @@ setC(document.documentElement.dataset.c==='1');
 var mq=window.matchMedia('(max-width:900px)');function fit(){if(mq.matches)setC(true,true);else setC(localStorage.getItem('orx-sb')==='1',true)}
 if(mq.addEventListener)mq.addEventListener('change',fit);if(mq.matches)setC(true,true);
 tg.onclick=function(){menu.classList.remove('o');setC(!app.classList.contains('c'))};
-function mark(p){if(p==='batch-order.dc.html')p='apostille-queue.dc.html';document.querySelectorAll('[data-p]').forEach(function(a){if(a.dataset.p===p&&a.closest('nav'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});document.title=(T[p]||'')+' — OfficialRecordsXpress'}
+function mark(p,h){if(p==='batch-order.dc.html'||(p==='certificate-orders.dc.html'&&/(^|&)from=aq(&|$)/.test(h||'')))p='apostille-queue.dc.html';document.querySelectorAll('[data-p]').forEach(function(a){if(a.dataset.p===p&&a.closest('nav'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});document.title=(T[p]||'')+' — OfficialRecordsXpress'}
 /* Navigation: active item + URL hash update synchronously on click; content loads in the hidden frame, then cross-fades. */
-function go(p,push,hash){if(!T[p])p='dashboard.dc.html';if(p===page){if(hash)try{F[cur].contentWindow.location.hash=hash}catch(e){}else try{F[cur].contentWindow.postMessage({orxReset:1},'*')}catch(e){}return}page=p;mark(p);if(push!==false)history.pushState(null,'','#'+p);
+function go(p,push,hash){if(!T[p])p='dashboard.dc.html';if(p===page){mark(p,hash);if(hash)try{F[cur].contentWindow.location.hash=hash}catch(e){}else try{F[cur].contentWindow.postMessage({orxReset:1},'*')}catch(e){}return}page=p;mark(p,hash);if(push!==false)history.pushState(null,'','#'+p);
  var id=++seq,next=F[1-cur],prev=F[cur];bar.classList.add('l');
  next.onload=function(){if(id!==seq)return;try{next.contentWindow.scrollTo(0,0)}catch(e){}
   next.classList.add('on');next.removeAttribute('aria-hidden');prev.classList.remove('on');prev.setAttribute('aria-hidden','true');cur=1-cur;bar.classList.remove('l');
