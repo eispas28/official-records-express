@@ -1,0 +1,40 @@
+/* ORX micro-interactions: tables, copy feedback, loading and success.
+   Everything here is decoration on top of working controls. With
+   "reduce motion" turned on, the animations are switched off (see bottom). */
+
+/* Tables: rows highlight on hover and while a control inside them has keyboard focus */
+tbody tr { transition: background-color .15s ease; }
+tbody tr:hover > td, tbody tr:hover > th { background-color: #F5F7F8; }
+tbody tr:focus-within > td, tbody tr:focus-within > th { background-color: #EEF5F5; }
+
+/* Sort arrows turn to their new direction when a column is re-sorted */
+th .bi-arrow-up, th .bi-arrow-down { display: inline-block; }
+th .bi-arrow-up { animation: orxSortUp .24s ease-out; }
+th .bi-arrow-down { animation: orxSortDown .24s ease-out; }
+@keyframes orxSortUp { from { transform: rotate(180deg); opacity: .4; } to { transform: none; opacity: 1; } }
+@keyframes orxSortDown { from { transform: rotate(-180deg); opacity: .4; } to { transform: none; opacity: 1; } }
+
+/* Copy buttons: the copy icon turns into a green check that pops in */
+button .bi-check2 { display: inline-block; color: #067647; animation: orxPop .32s cubic-bezier(.2, 1.4, .4, 1); }
+
+/* Success messages: the check icon pops in when the message appears */
+.ax-toast > span:first-child { animation: orxPop .4s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes orxPop { 0% { transform: scale(.4); opacity: 0; } 100% { transform: none; opacity: 1; } }
+
+/* Loading: while a page is loading, table cells show a soft shimmer in place of their content */
+body.orx-loading #main-content tbody td { position: relative; }
+body.orx-loading #main-content tbody td > * { visibility: hidden; }
+body.orx-loading #main-content tbody td::after {
+  content: ""; position: absolute; left: 16px; right: 16px; top: 50%; height: 12px; margin-top: -6px; border-radius: 6px;
+  background: linear-gradient(90deg, #ECEEF1 25%, #F7F8FA 40%, #ECEEF1 60%); background-size: 300% 100%;
+  animation: orxShimmer 1.2s ease-in-out infinite;
+}
+body.orx-loading #main-content tbody td:first-child::after { right: 30%; }
+@keyframes orxShimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+/* Respect "reduce motion": no movement, instant state changes */
+@media (prefers-reduced-motion: reduce) {
+  tbody tr { transition: none; }
+  th .bi-arrow-up, th .bi-arrow-down, button .bi-check2, .ax-toast > span:first-child { animation: none; }
+  body.orx-loading #main-content tbody td::after { animation: none; background: #ECEEF1; }
+}

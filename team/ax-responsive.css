@@ -1,0 +1,253 @@
+/* ==========================================================================
+   ApostilleXpress — shared responsive layer
+   Adds breakpoint behaviour ONLY. No new colors, type, or components:
+   every value below comes from existing page/design-system tokens.
+   Load AFTER ax-overlays.css and the page's own <style> block.
+   ========================================================================== */
+
+/* ---- global guards: never scroll sideways, never clip media ---- */
+html{-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip;height:auto;min-height:100%}body{overflow-y:visible}
+img,svg,video,canvas{max-width:100%}
+.page,.root{max-width:100%}
+.tscroll,.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* ==========================  MOBILE NAVIGATION  ==========================
+   Hamburger chrome is injected by ax-mobile-nav.js and lives on <body>,
+   so React re-renders of the real top bar never disturb it.               */
+.ax-mnav-btn{display:none;position:fixed;top:0;right:0.625rem;z-index:60;align-items:center;justify-content:center;width:3rem;height:4.5rem;padding:0;background:none;border:none;color:var(--ax-text-primary);font-size:1.625rem;line-height:1;cursor:pointer;font-family:inherit}
+.ax-mnav-btn:focus-visible{outline:none;box-shadow:var(--ax-focus-ring)}
+.ax-mnav-scrim{display:block;position:fixed;inset:4.5rem 0 0;z-index:45;background:rgba(16,24,40,.35);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s ease,visibility .18s ease}
+.ax-mnav-panel{display:block;position:fixed;top:4.5rem;left:0;right:0;z-index:50;background:var(--ax-surface-card);border-bottom:1px solid var(--ax-border-subtle);box-shadow:var(--ax-shadow-md,0 12px 24px -8px rgba(16,24,40,.14));padding:var(--ax-space-2);max-height:calc(100vh - 4.5rem);overflow-y:auto;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-0.625rem);transition:opacity .18s ease,transform .2s cubic-bezier(.4,0,.2,1),visibility .2s ease}
+.ax-mnav-panel.open{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
+.ax-mnav-scrim.open{opacity:1;visibility:visible;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){.ax-mnav-panel,.ax-mnav-scrim{transition:none}}
+.ax-mnav-item{display:flex;align-items:center;gap:0.8125rem;width:100%;min-height:3rem;padding:var(--ax-space-3) 0.875rem;border-radius:var(--ax-radius-md);font-size:var(--ax-text-md);font-weight:500;font-family:inherit;color:var(--ax-text-primary);text-decoration:none;background:none;border:none;text-align:left;cursor:pointer}
+.ax-mnav-item i{font-size:1.1875rem;color:var(--ax-text-tertiary);width:1.375rem;flex-shrink:0}
+.ax-mnav-item .ax-mnav-svg{width:1.1875rem;height:1.1875rem;margin:0 0.09375rem;color:var(--ax-text-tertiary);flex-shrink:0}
+.ax-mnav-item.active .ax-mnav-svg{color:var(--ax-sea-depths)}
+.ax-mnav-item:hover{background:var(--ax-gray-100)}
+.ax-mnav-item.active{color:var(--ax-sea-depths);font-weight:600}
+.ax-mnav-item.active i{color:var(--ax-sea-depths)}
+.ax-mnav-sep{border:none;border-top:1px solid var(--ax-border-subtle);margin:var(--ax-space-1-5)}
+
+@media (max-width:860px){
+  body.ax-has-mnav .topbar .tb-nav{display:none!important}
+  body.ax-has-mnav .topbar{gap:0.625rem;padding:0 var(--ax-space-4);padding-right:3.75rem;justify-content:space-between}
+  body.ax-has-mnav .topbar .tb-logo{flex:0 1 auto;min-width:0}
+  body.ax-has-mnav .topbar .tb-logo img{max-width:100%}
+  /* mobile header shows only the logo and the hamburger; My Profile and Log Out
+     live inside the hamburger menu */
+  body.ax-has-mnav .topbar .tb-profile-wrap,body.ax-has-mnav .topbar .tb-profile,
+  body.ax-has-mnav .topbar .profile,body.ax-has-mnav .topbar .profile-btn{display:none!important}
+  body.ax-has-mnav .tb-menu{right:0;max-width:calc(100vw - 2rem)}
+  body.ax-has-mnav .ax-mnav-btn{display:inline-flex}
+  body.ax-mnav-open{overflow:hidden}
+}
+@media (max-width:420px){
+  body.ax-has-mnav .topbar .tb-logo img{height:1.625rem!important}
+  body.ax-has-mnav .topbar .tb-profile-wrap,body.ax-has-mnav .topbar .tb-profile{max-width:44vw}
+}
+
+/* ==========================  LAYOUT / GRIDS  ============================== */
+@media (max-width:1100px){
+  .page{padding-left:1.75rem;padding-right:1.75rem}
+}
+@media (max-width:980px){
+  .cards,.stats,.cols,.cols2,.pay-cols,.conf-cols{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .page{padding-left:var(--ax-space-4);padding-right:var(--ax-space-4)}
+  /* every known field/content grid collapses to one column */
+  .fgrid,.dgrid,.rgrid,.rgrid3,.cmp,.cols,.cols2,.pay-cols,.conf-cols,.stats,.cards,
+  .pf.row2,.doc-body,.cust-body,.return-body,.paper-recip{grid-template-columns:1fr!important}
+  /* rows of controls wrap instead of overflowing */
+  .page-head,.searchbar,.actionbar,.footer-row,.srow,.tfoot,.filters,.toolbar{flex-wrap:wrap}
+  /* inputs & selects never exceed the viewport */
+  input,select,textarea,.tinput,.tselect,.ax-input,.ax-select{max-width:100%}
+  /* touch-friendly targets */
+  button,.ax-btn,.btn-primary,.btn-teal,.btn-secondary,.tb-menu-item,.linkbtn,a.ax-btn{min-height:2.75rem}
+  .icon-btn{min-height:2.5rem;min-width:2.5rem}
+  /* tables stay usable: the table itself becomes the scroll region when it
+     is not already inside a .tscroll wrapper */
+  table.otable{max-width:100%}
+  .card>table.otable,.sect-body>table.otable,.card table.otable{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  /* Team Members toolbar: search fills the row from the left, role filter as-is */
+  .tcard-tools{margin-left:0;width:100%;flex-wrap:nowrap}
+  .tcard-tools .searchbox{flex:1 1 auto;min-width:0;max-width:none}
+  .tcard-tools .selwrap{flex:0 0 auto}
+  /* tab rows scroll horizontally instead of pushing the page wide */
+  .tabs{display:flex;max-width:100%;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto}
+  /* prototype-only dock stays inside the viewport */
+  .demo-dock{max-width:calc(100vw - 1.5rem)}
+  /* banners, breadcrumbs, notes wrap rather than clip */
+  .cbanner,.ibanner{padding:0.875rem var(--ax-space-4)}
+  .crumbs{row-gap:var(--ax-space-1)}
+}
+@media (max-width:520px){
+  .page{padding-left:0.875rem;padding-right:0.875rem}
+  .page-title{font-size:1.5rem!important;font-size:var(--ax-h4)}
+  /* full-width primary actions on the smallest screens */
+  .page-head .ax-btn,.page-head .btn-primary,.actionbar .ax-btn{width:100%;justify-content:center}
+  .pager,.tfoot{justify-content:center;row-gap:0.625rem}
+}
+
+/* ---- auth screens (login / register / forgot / reset) on small phones ---- */
+@media (max-width:420px){
+  .welcome{font-size:1.875rem}
+  .hero{padding:1.875rem 1.125rem var(--ax-space-6)}
+  .body-center .card,.body-top .card{padding:1.375rem var(--ax-space-4)}
+  .h-title{font-size:1.375rem}
+}
+
+/* ====================  BILLING & PAYMENT / CONFIRMATION  ================== */
+@media (max-width:760px){
+  /* grid/flex children may shrink below their content's intrinsic width so a
+     wide fee table scrolls inside its wrapper instead of widening the page */
+  .pay-cols>*,.conf-cols>*,.cols>*,.cols2>*,.card.sect>*{min-width:0}
+  /* Order Summary: header, badge and action never spill out of the card */
+  .sum-head{flex-direction:column;align-items:stretch}
+  .sum-title{flex-wrap:wrap;row-gap:var(--ax-space-1-5)}
+  .sum-head>.ax-btn,.sum-head button.ax-btn{width:100%;justify-content:center}
+  /* fee tables keep legible column widths and scroll inside their wrapper */
+  .paytable{min-width:40rem}
+  .card>div[style*="auto"]{max-width:100%}
+  .row-acts{justify-content:flex-start}
+  /* long values (addresses, emails, card lines) wrap instead of pushing out */
+  .od-block .txt,.od-block .pm,.auth-col .val,.feerow,.sum-sub{overflow-wrap:anywhere}
+  .feerow{gap:var(--ax-space-4)}
+  /* Order Confirmation: stacked actions, left-aligned authority details */
+  .conf-head{flex-direction:column;align-items:stretch}
+  .conf-actions{flex-direction:column;width:100%}
+  .conf-actions>.ax-btn{width:100%;justify-content:center}
+  .auth-card{flex-direction:column;gap:1.125rem;padding:var(--ax-space-5)}
+  .auth-card .auth-col,.auth-card .auth-col[style]{text-align:left!important}
+  .banner-success,.auth-banner{padding:0.875rem 1.125rem;align-items:flex-start}
+}
+
+/* ====================  USER PROFILE (team member detail)  ================= */
+@media (max-width:860px){
+  .pf-grid{grid-template-columns:1fr}
+  .pf-grid>*{min-width:0}
+}
+@media (max-width:760px){
+  /* single column: Profile Summary → General Information → Permissions &
+     Preferences → Remove from organization (DOM order preserved) */
+  .pf-side{padding:1.375rem 1.125rem}
+  .pf-main{gap:1.125rem}
+  .pf-fields{grid-template-columns:1fr}
+  .pf-body{padding:1.125rem}
+  .icard-head{padding:var(--ax-space-4) 1.125rem}
+  .pf-value,.pf-label{overflow-wrap:anywhere}
+  /* Remove From Organization: button drops below the warning, full size */
+  .danger-zone{flex-direction:column;align-items:stretch;gap:var(--ax-space-4);padding:1.125rem}
+  .dz-body{max-width:none}
+  .danger-zone .btn-danger{width:100%;flex:0 0 auto;flex-shrink:0;white-space:nowrap;min-height:3rem;justify-content:center;padding:var(--ax-space-3) 1.125rem}
+}
+
+/* ====================  DIGITAL APOSTILLE DOWNLOAD BANNER  ================= */
+@media (max-width:760px){
+  /* action drops to its own full-width line, inset to match the text column */
+  .banner-main{flex-wrap:wrap;row-gap:0.875rem}
+  .banner-action,.banner.dl .banner-action{flex:1 0 100%;width:auto;min-width:0;margin-left:0;padding-left:2.125rem;align-self:stretch}
+  .banner-action .btn-teal{width:100%;justify-content:center}
+  /* no divider above the retention line — content flows into it */
+  .banner-sub,.banner.dl .banner-sub{border-top:none;padding:var(--ax-space-3) 1.375rem var(--ax-space-4)}
+  .banner.dl .banner-main{padding:1.125rem 1.375rem var(--ax-space-4)}
+}
+
+/* ==========================  AUTH ON MOBILE  ==============================
+   Phones show only the auth card (logo stays inside it); the hero panel,
+   city image and marketing copy are hidden. Tablet/desktop untouched.      */
+@media (max-width:600px){
+  .auth{grid-template-columns:1fr;min-height:100vh}
+  .auth>.hero{display:none}
+  .auth>.pane,.pane{min-height:100vh;justify-content:center}
+  .pane-top,.pane-top-split{padding:1.125rem var(--ax-space-5);font-size:var(--ax-text-md)}
+  .body-center,.body-top{flex:1;align-items:center;justify-content:center;padding:0 var(--ax-space-4) 1.75rem}
+  .body-center .card,.body-top .card{max-width:100%;padding:1.625rem var(--ax-space-5)}
+  .body-center .panel,.body-top .panel{max-width:100%}
+  .card-logo{margin-bottom:var(--ax-space-4)}
+  /* Cards/panels that relied on the hero for branding (register, account type,
+     MFA, forgot / check email / set password) get the wordmark on mobile. */
+  .body-center .card:not(:has(.card-logo))::before,
+  .body-top .card:not(:has(.card-logo))::before,
+  .body-center .panel:not(:has(.card-logo))::before,
+  .body-top .panel:not(:has(.card-logo))::before{content:"";display:block;height:2.125rem;margin:0 auto 1.125rem;background:url('assets/logos/ax-wordmark.png') center center/auto 2.125rem no-repeat}
+}
+
+/* modal footers keep their buttons on one row on mobile */
+@media (max-width:760px){
+  .ax-modal-foot,.modal-foot,.confirm-foot{flex-wrap:nowrap}
+  .ax-modal-foot>button,.modal-foot>button,.confirm-foot>button,
+  .ax-modal-foot>.ax-btn,.modal-foot>.ax-btn,.confirm-foot>.ax-btn{width:auto;flex:0 1 auto;min-width:0;white-space:nowrap}
+}
+
+/* ==========================  OVERLAYS / NOTIFICATIONS  ==================== */
+.ax-toasts,.toast-wrap,.toasts{max-width:calc(100vw - 2rem)}
+@media (max-width:640px){
+  .ax-toasts,.toast-wrap,.toasts{max-width:none}
+  .ax-toast,.toast{min-width:0;max-width:none;width:100%}
+  .ax-modal,.modal,.cmodal,.panel{max-width:calc(100vw - 2rem)}
+}
+
+/* logo returns to Orders */
+.tb-logo-link{display:flex;align-items:center;text-decoration:none}
+
+/* ==========================  REFLOW (WCAG 1.4.10)  ========================
+   At 320px wide (or 400% zoom) every heading row, toolbar and pager wraps
+   instead of pushing controls off-screen, and file names wrap instead of
+   being cut to an ellipsis, so nothing needs sideways scrolling.           */
+@media (max-width:480px){
+  .card-head,.tcard-head,.icard-head,.sect-head,.mt-head,.co-head,.ss-send-h,
+  .acts,.footer-row,.tfoot{flex-wrap:wrap}
+  .card-head>*,.tcard-head>*,.icard-head>*,.sect-head>*{min-width:0;max-width:100%}
+  .acts>.ax-btn,.acts>button,.acts>a{max-width:100%;white-space:normal}
+  .pager{flex-wrap:wrap;max-width:100%;overflow:visible;border:none;border-radius:0;gap:0.25rem}
+  .pager .pgbtn,.pager .pgbtn:last-child{border:1px solid var(--ax-border);border-radius:var(--ax-radius-md)}
+  .doc-grid{grid-template-columns:1fr!important}
+  .doc-meta{flex:1 1 auto;min-width:0}
+  main{overflow-wrap:break-word}
+  .srow,.srow>*,.srow-name,.srow-meta,.meta-line,.meta-link{min-width:0;max-width:100%}
+  .srow-name h3,.meta-line,.meta-link{overflow-wrap:anywhere}
+  .doc-name,.file-name,.pv-file .pfn,.em-att-n,.resend-meta span{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+}
+
+/* ==========================  DIALOGS ON SMALL / SHORT SCREENS  ============
+   WCAG 1.4.10 Reflow (320 × 256): the whole dialog scrolls as one page
+   instead of pinning its header and footer, so the title, Close button,
+   every field and the action buttons are always reachable.                */
+@media (max-width:480px),(max-height:480px){
+  .scrim,.ax-scrim,.ax-modal-backdrop{align-items:flex-start!important;overflow-y:auto!important;padding:var(--ax-space-2)!important}
+  .scrim>.modal,.scrim>.confirm,.ax-modal{max-height:none!important;overflow:visible!important;margin:auto 0!important;flex-shrink:0}
+  .modal-body,.ax-modal-body,.cmodal-body,.ax-modal>div{overflow:visible!important;flex:none!important;min-height:auto}
+  .ax-modal-foot,.modal-foot,.confirm-foot,.ax-modal>div:last-child{flex-wrap:wrap!important}
+  .ax-modal-foot>button,.modal-foot>button,.confirm-foot>button,
+  .ax-modal-foot>.ax-btn,.modal-foot>.ax-btn,.confirm-foot>.ax-btn,.ax-modal>div:last-child>button{flex:1 1 auto!important;white-space:normal!important;min-width:0}
+}
+
+/* ==========================  DOCUMENT PREVIEW AT 320 × 256  ===============
+   WCAG 1.4.10 Reflow: file names, upload times and the toolbar file name
+   wrap instead of being cut to an ellipsis, and on short screens the
+   preview dialog grows with its content so the whole dialog scrolls.      */
+@media (max-width:480px),(max-height:480px){
+  .pv-modal{height:auto!important;overflow:visible!important}
+  .pv-body{flex-direction:column;flex:none}
+  .pv-side{width:auto;margin:var(--ax-space-3) var(--ax-space-3) 0}
+  .pv-view{margin:var(--ax-space-3);flex:none}
+  .pv-stage{flex:none;height:18rem}
+  .pv-tname{flex-wrap:wrap}
+  .pv-file .pfn,.pv-file .pfs,.pv-tname,.pv-tname>span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere;min-width:0}
+}
+
+/* ==========================  FOCUS (design system v6)  ====================
+   Keyboard focus only. Hand-built fields, selects, checkboxes, radios,
+   switches, pagination, and icon / utility / close buttons get the control
+   ring (2px white gap + 2px #2A9AA1); hand-built link buttons get the
+   button ring (2px white gap + 2px #087990). :where() keeps these at the
+   lowest specificity so any page or component rule still wins.            */
+:where(button:not(.ax-btn),[role="button"],[role="radio"],[role="checkbox"],[role="switch"],[role="tab"],input[type="checkbox"],input[type="radio"],select,.pgbtn,.x,.ax-modal-x,.modal-x,.ax-toast-x,.toast-x,.co-notice-x,.cpb-x):focus-visible{outline:none;box-shadow:var(--ax-focus-ring-control)}
+:where(.linkbtn,.btn-link):focus-visible{outline:none;box-shadow:0 0 0 2px #FFFFFF,0 0 0 4px #087990;border-radius:var(--ax-radius-xs)}

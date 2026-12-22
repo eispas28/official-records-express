@@ -1,0 +1,120 @@
+{
+  "v": 1,
+  "mode": "omelette",
+  "root": "project/",
+  "title": "Official-Records-Express",
+  "entry": "certificate-orders.dc.html",
+  "pages": [
+    {
+      "path": "certificate-orders.dc.html",
+      "title": "Certificate Orders \u2014 OfficialRecordsXpress",
+      "kind": "page"
+    },
+    {
+      "path": "PageActions.dc.html",
+      "title": "PageActions",
+      "kind": "component"
+    },
+    {
+      "path": "batch-order.dc.html",
+      "title": "Order Overview \u2014 OfficialRecordsXpress",
+      "kind": "page"
+    },
+    {
+      "path": "dashboard.dc.html",
+      "title": "Dashboard \u2014 OfficialRecordsXpress",
+      "kind": "page"
+    },
+    {
+      "path": "apostille-queue.dc.html",
+      "title": "Apostille Queue \u2014 OfficialRecordsXpress",
+      "kind": "page"
+    },
+    {
+      "path": "shell.html",
+      "title": "OfficialRecordsXpress",
+      "kind": "plain"
+    },
+    {
+      "path": "email-certificate-digital.html",
+      "title": "Your digital marriage certificate is ready",
+      "kind": "plain"
+    },
+    {
+      "path": "email-certificate-paper.html",
+      "title": "Your marriage certificate is on its way",
+      "kind": "plain"
+    },
+    {
+      "path": "reports-reconciliation.dc.html",
+      "title": "Reports & Reconciliation \u2014 OfficialRecordsXpress",
+      "kind": "page"
+    },
+    {
+      "path": "audit-log.dc.html",
+      "title": "Audit Log \u2014 OfficialRecordsXpress",
+      "kind": "page"
+    },
+    {
+      "path": "profile.dc.html",
+      "title": "My Profile \u2014 OfficialRecordsXpress",
+      "kind": "page"
+    },
+    {
+      "path": "settings.dc.html",
+      "title": "Platform Settings \u2014 OfficialRecordsXpress",
+      "kind": "page"
+    },
+    {
+      "path": "e-register-verify.html",
+      "title": "e-Register Verify",
+      "kind": "plain"
+    },
+    {
+      "path": "signature-administration.dc.html",
+      "title": "Signature Administration \u2014 OfficialRecordsXpress",
+      "kind": "page"
+    },
+    {
+      "path": "e-register.dc.html",
+      "title": "e-Register Verify \u2014 OfficialRecordsXpress",
+      "kind": "page"
+    },
+    {
+      "path": "team/user-management.html",
+      "title": "User Management \u2014 OfficialRecordsXpress",
+      "kind": "plain"
+    },
+    {
+      "path": "login.dc.html",
+      "title": "login",
+      "kind": "page"
+    },
+    {
+      "path": "index.html",
+      "title": "OfficialRecordsXpress",
+      "kind": "plain"
+    }
+  ],
+  "migratorVersion": "artifact-migrator (claude-design-backend cdadca94e34a)",
+  "createdAt": "2026-12-02T14:15:46.411Z",
+  "source": {
+    "v": 1,
+    "app": "claude-design",
+    "url": "https://claude.ai/design/p/37a91a4a-57bf-465d-8f92-26b9a5b893b0",
+    "projectId": "37a91a4a-57bf-465d-8f92-26b9a5b893b0",
+    "exportedAt": "2026-12-02T14:15:46.411Z"
+  },
+  "report": {
+    "itemsVersion": 2,
+    "pages": {
+      "total": 15,
+      "ok": 15,
+      "partial": 0,
+      "notMigrated": 0
+    },
+    "items": [],
+    "truncated": 0,
+    "truncatedLeftOut": 0
+  }
+}

@@ -12,8 +12,8 @@ Clickable prototype of the ORX back-office for Utah County Clerk & Auditor, buil
 | `e-register-verify.html` | Placeholder ("Design in progress"); redirects into `shell.html` when opened alone |
 | `login.dc.html` | Log in, forgot password, code check, new password, success |
 | `dashboard.dc.html` | Dashboard with date-range picker and live stat cards |
-| `certificate-orders.dc.html` | Certificate Orders with per-column checkbox filters and sorting. Click a row for Certificate Details (Document Details, Customer Details, mailing or digital recipients, an Activity stepper). The header actions (View Certificate, Download Delivery Form for paper orders, and Revoke Certificate in the ⋯ menu) come from `PageActions.dc.html`. View Certificate opens a two-pane review modal: collapsible details on the left, a pannable and zoomable certificate preview on the right. Status tabs: All, Issued, Reissued, Revoked, Errors. Certificate Details has two layouts — press ⌘ ⇧ P (Ctrl ⇧ P on Windows) to open the Preview control and switch between Version 1 and Version 2. Queued apostille orders can be sent on their own with **Process Order**; the ⋯ menu also has **Resend Email** |
-| `apostille-queue.dc.html` | Apostille Queue: affirm signature, select, process, snooze (menu follows the default in Platform Settings). Page-level tabs for **Order Queue** and **Batch History**; inside each, a Paper / Digital button group filters the table. Each view has search and per-column filters. Click an order to open it, or a batch to open its overview |
+| `certificate-orders.dc.html` | Certificate Orders with per-column checkbox filters and sorting. Click a row for Certificate Details (Document Details, Customer Details, mailing or digital recipients, an Activity stepper). The header actions (View Certificate, Download Delivery Form for paper orders, and Revoke Certificate in the ⋯ menu) come from `PageActions.dc.html`. View Certificate opens a two-pane review modal: collapsible details on the left, a pannable and zoomable certificate preview on the right |
+| `apostille-queue.dc.html` | Apostille Queue: affirm signature, select, process, snooze (menu follows the default in Platform Settings). Tabs for Order Queue and Processed Batches, each with search and per-column filters. Click an order to open it, or a batch to open its overview |
 | `batch-order.dc.html` | Order Overview for a processed batch: batch details and a paginated sub-orders table (format and status match Certificate Details). Shows "Download All Delivery Forms (N)" when the batch has paper orders. Opens from a batch in Processed Batches (`batch-order.dc.html#<batch id>`); not in the sidebar |
 | `reports-reconciliation.dc.html` | Reports & Reconciliation with per-column filters and CSV export |
 | `audit-log.dc.html` | Audit Log with expandable rows and CSV export |
@@ -21,18 +21,6 @@ Clickable prototype of the ORX back-office for Utah County Clerk & Auditor, buil
 | `email-certificate-digital.html`, `email-certificate-paper.html` | Send-ready HTML emails (600px, inline styles) telling a couple their digital or paper marriage certificate is ready. Replace the sample names, links and contact address before sending |
 | `settings.dc.html` | Platform Settings (queue defaults, notifications) |
 | `profile.dc.html` | My Profile (personal details, security, sessions) |
-
-## Number formats
-
-| # | Number | Issued by | Format | Example |
-| --- | --- | --- | --- | --- |
-| 1 | Marriage License Number | Utah County | 6 digits | 385440 |
-| 2 | UTC Order Number | Utah County (DOP) | 6 digits | 105461 |
-| 3 | ORX Order Number | ORX | UT- + UTC order number | UT-105461 |
-| 4 | Certificate URLN | ORX | UTC- + 9 digits | UTC-482913076 |
-| 5 | Batch # = CA Order # | ORX / CA (Lt. Governor) | UT- + 13 digits | UT-1763596805921 |
-| 6 | CA Sub-Order # | CA (Lt. Governor) | Batch # + _000n | UT-1763596805921_0001 |
-| 7 | Apostille Number | CA (Lt. Governor) | UT-XXXX-XXXX-XXXX | UT-2611-3000-4571 |
 
 ## Running locally
 

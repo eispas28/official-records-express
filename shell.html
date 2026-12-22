@@ -14,6 +14,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#FAFBFC;font-family:Ro
 /* Width is driven by a single CSS variable; items never resize on select (fixed 44px rows, bg-only selection). */
 #app{display:grid;grid-template-columns:var(--sbw,17.5rem) minmax(0,1fr);height:100%;transition:grid-template-columns 200ms cubic-bezier(.4,0,.2,1)}
 #app.c{--sbw:4.75rem}
+#dim{position:fixed;left:0;top:0;bottom:0;width:var(--sbw,17.5rem);z-index:1000;background:rgba(9,16,29,.55);opacity:0;visibility:hidden;transition:opacity 150ms ease,visibility 0s linear 150ms;cursor:default}
+#dim.on{opacity:1;visibility:visible;transition:opacity 150ms ease}
+@media (prefers-reduced-motion:reduce){#dim,#dim.on{transition:none}}
 aside{position:relative;z-index:50;display:flex;flex-direction:column;background:#fff;border-right:1px solid #E9ECEF;padding:20px 12px 16px;min-width:0}
 .hdr{display:flex;align-items:center;justify-content:space-between;min-height:2.75rem;gap:8px}
 .brand{min-width:0;overflow:hidden;white-space:nowrap}
@@ -55,6 +58,7 @@ iframe.on{opacity:1;pointer-events:auto}
 </head>
 <body>
 <div id="app">
+  <div id="dim" aria-hidden="true"></div>
   <aside aria-label="Sidebar">
     <div class="hdr">
       <div class="brand"><img src="assets/orx-wordmark-color.svg" alt="OfficialRecordsXpress"><div>Utah County Marriage Licenses</div></div>
@@ -85,7 +89,7 @@ B=[['settings.dc.html','Platform Settings','bi-gear']],
 T={'profile.dc.html':'My Profile'};
 var app=document.getElementById('app'),tg=document.getElementById('tg'),bar=document.getElementById('bar'),menu=document.getElementById('menu'),ub=document.getElementById('ub');
 var F=[document.getElementById('f0'),document.getElementById('f1')],cur=0,page=null,seq=0;
-P.push(['audit-log.dc.html','Audit Log','bi-shield-check']);var O=['dashboard.dc.html','reports-reconciliation.dc.html','certificate-orders.dc.html','apostille-queue.dc.html','signature-administration.dc.html','audit-log.dc.html','e-register-verify.html'];P.sort(function(x,y){return O.indexOf(x[0])-O.indexOf(y[0])});
+P.push(['audit-log.dc.html','Audit Log','bi-shield-check']);P.push(['team/user-management.html','User Management','bi-people']);var O=['dashboard.dc.html','reports-reconciliation.dc.html','certificate-orders.dc.html','apostille-queue.dc.html','signature-administration.dc.html','team/user-management.html','audit-log.dc.html','e-register-verify.html'];P.sort(function(x,y){return O.indexOf(x[0])-O.indexOf(y[0])});
 [P,B].forEach(function(L,k){var n=document.getElementById(k?'n2':'n1');L.forEach(function(p){var a=document.createElement('a');a.className='it';a.href=p[0];a.dataset.p=p[0];a.dataset.tip=p[1];a.setAttribute('aria-label',p[1]);a.innerHTML=(p[2].charAt(0)==='<'?'<i>'+p[2]+'</i>':'<i class="bi '+p[2]+'"></i>')+'<span aria-hidden="true">'+p[1]+'</span>';n.appendChild(a)});});
 T['dashboard.dc.html']='Dashboard';T['batch-order.dc.html']='Apostille Queue';P.concat(B).forEach(function(p){T[p[0]]=p[1]});
 function setC(c,np){app.classList.toggle('c',c);tg.setAttribute('aria-expanded',String(!c));var t=c?'Expand navigation':'Collapse navigation';tg.dataset.tip=t;tg.setAttribute('aria-label',t);if(!np)try{localStorage.setItem('orx-sb',c?'1':'0')}catch(e){}}
@@ -95,13 +99,13 @@ if(mq.addEventListener)mq.addEventListener('change',fit);if(mq.matches)setC(true
 tg.onclick=function(){menu.classList.remove('o');setC(!app.classList.contains('c'))};
 function mark(p,h){if(p==='batch-order.dc.html'||(p==='certificate-orders.dc.html'&&/(^|&)from=aq(&|$)/.test(h||'')))p='apostille-queue.dc.html';document.querySelectorAll('[data-p]').forEach(function(a){if(a.dataset.p===p&&a.closest('nav'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});document.title=(T[p]||'')+' — OfficialRecordsXpress'}
 /* Navigation: active item + URL hash update synchronously on click; content loads in the hidden frame, then cross-fades. */
-function go(p,push,hash){if(!T[p])p='dashboard.dc.html';if(p===page){mark(p,hash);if(hash)try{F[cur].contentWindow.location.hash=hash}catch(e){}else try{F[cur].contentWindow.postMessage({orxReset:1},'*')}catch(e){}return}page=p;mark(p,hash);if(push!==false)history.pushState(null,'','#'+p);
+function go(p,push,hash){if(!T[p])p='dashboard.dc.html';if(p===page){mark(p,hash);if(hash)try{F[cur].contentWindow.location.hash=hash}catch(e){}else try{F[cur].contentWindow.postMessage({orxReset:1},'*')}catch(e){}return}page=p;mark(p,hash);dim.classList.remove('on');document.querySelector('aside').inert=false;if(push!==false)history.pushState(null,'','#'+p);
  var id=++seq,next=F[1-cur],prev=F[cur];bar.classList.add('l');
  next.onload=function(){if(id!==seq)return;try{next.contentWindow.scrollTo(0,0)}catch(e){}
   next.classList.add('on');next.removeAttribute('aria-hidden');prev.classList.remove('on');prev.setAttribute('aria-hidden','true');cur=1-cur;bar.classList.remove('l');
   setTimeout(function(){if(id===seq)prev.src='about:blank'},200);
   try{next.contentWindow.addEventListener('pagehide',function(){})}catch(e){}};
- next.src=p+(hash?'#'+hash:'');}
+ next.src=(p==='e-register-verify.html'?'e-register-app.html':p)+(hash?'#'+hash:'');}
 window.addEventListener('message',function(e){var d=e.data;if(d&&d.orx==='go'&&T[d.p])go(d.p,true,d.h)});
 document.addEventListener('click',function(e){var a=e.target.closest('a[data-p]');if(!a)return;e.preventDefault();menu.classList.remove('o');ub.setAttribute('aria-expanded','false');go(a.dataset.p)});
 document.getElementById('out').onclick=function(e){e.preventDefault();location.href='login.dc.html'};
@@ -109,6 +113,8 @@ ub.onclick=function(e){e.stopPropagation();var o=menu.classList.toggle('o');ub.s
 document.addEventListener('click',function(){menu.classList.remove('o');ub.setAttribute('aria-expanded','false')});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('o')){menu.classList.remove('o');ub.focus()}});
 window.addEventListener('message',function(e){if(e.data&&e.data.orxNav)go(e.data.orxNav)});
+var dim=document.getElementById('dim');window.addEventListener('message',function(e){var d=e.data;if(!d||typeof d.orxDim==='undefined')return;if(e.source!==F[cur].contentWindow&&d.orxDim)return;if(d.orxDim){if(d.bg)dim.style.background=d.bg;dim.style.backdropFilter=dim.style.webkitBackdropFilter=d.blur&&d.blur!=='none'?d.blur:'';}dim.classList.toggle('on',!!d.orxDim);document.querySelector('aside').inert=!!d.orxDim;});
+dim.addEventListener('click',function(){try{F[cur].contentWindow.postMessage({orxDimClick:1},'*')}catch(x){}});
 window.addEventListener('popstate',function(){page=null;go(location.hash.slice(1),false)});
 document.addEventListener('keydown',function(e){if((e.metaKey||e.ctrlKey)&&e.shiftKey&&(e.code==='KeyP'||String(e.key).toLowerCase()==='p')){e.preventDefault();try{F[cur].contentWindow.postMessage({orxPreview:1},'*')}catch(x){}}},true);
 go(location.hash.slice(1)||'dashboard.dc.html',false);
