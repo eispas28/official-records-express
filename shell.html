@@ -53,13 +53,38 @@ iframe.on{opacity:1;pointer-events:auto}
 @keyframes b{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media (max-width:760px){#app{--sbw:4.75rem}#app .brand{display:none}#app .mark{display:block}#app .it span,#app .who{display:none}.tg{display:none}}
+
+/* Phones: the side menu becomes a drawer opened from a top bar, so pages get the full width. */
+#mbar,#mscrim{display:none}
+@media (max-width:640px){
+  #app,#app.c{display:flex;flex-direction:column;--sbw:0px}
+  #mbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:0 0 auto;height:3.5rem;padding:0 8px 0 16px;background:#fff;border-bottom:1px solid #E9ECEF;position:relative;z-index:40}
+  #mbar img{display:block;height:1.375rem;width:auto}
+  #mbar button{width:2.75rem;height:2.75rem;border:0;border-radius:8px;background:transparent;color:#212529;font-size:24px;cursor:pointer}
+  #mbar button:hover{background:#F1F3F4}
+  main{flex:1 1 auto;height:auto;min-height:0}
+  aside{position:fixed;top:0;left:0;bottom:0;width:min(18rem,86vw);z-index:1100;transform:translateX(-102%);transition:transform 220ms cubic-bezier(.4,0,.2,1);box-shadow:0 20px 24px -4px rgba(10,13,18,.12);overflow-y:auto;visibility:hidden}
+  #app.mo aside{transform:none;visibility:visible}
+  #mscrim{display:block;position:fixed;inset:0;z-index:1090;background:rgba(9,16,29,.55);opacity:0;visibility:hidden;transition:opacity 180ms ease,visibility 0s linear 180ms}
+  #app.mo #mscrim{opacity:1;visibility:visible;transition:opacity 180ms ease}
+  #app .brand,#app.c .brand{display:block}#app .mark,#app.c .mark{display:none}#app.c .hdr{flex-direction:row;align-items:center}
+  #app .it span,#app .who,#app.c .it span,#app.c .who{display:inline;opacity:1;position:static;width:auto;pointer-events:auto}
+  #app .who{display:block}
+  #app.c .ub,#app .ub{height:4rem;aspect-ratio:auto;padding:0 10px;justify-content:flex-start;gap:12px}
+  #app.c #menu{left:0}
+  .tg{display:flex!important;align-items:center;justify-content:center}#app.c .tg{width:2.75rem}.tg i::before{content:"\F659"}
+  [data-tip]:hover::after,[data-tip]:focus-visible::after{display:none!important}
+  #dim{left:0;right:0;width:auto;bottom:auto;height:3.5rem}
+}
 </style>
 <script>try{if(localStorage.getItem('orx-sb')==='1')document.documentElement.dataset.c='1'}catch(e){}</script>
 </head>
 <body>
 <div id="app">
   <div id="dim" aria-hidden="true"></div>
-  <aside aria-label="Sidebar">
+  <header id="mbar"><img src="assets/orx-wordmark-color.svg" alt="OfficialRecordsXpress"><button type="button" id="mopen" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false"><i class="bi bi-list" aria-hidden="true"></i></button></header>
+  <div id="mscrim" aria-hidden="true"></div>
+  <aside aria-label="Sidebar" id="sidebar">
     <div class="hdr">
       <div class="brand"><img src="assets/orx-wordmark-color.svg" alt="OfficialRecordsXpress"><div>Utah County Marriage Licenses</div></div>
       <img class="mark" src="assets/orx-mark-color.svg" alt="ORX">
@@ -99,7 +124,7 @@ if(mq.addEventListener)mq.addEventListener('change',fit);if(mq.matches)setC(true
 tg.onclick=function(){menu.classList.remove('o');setC(!app.classList.contains('c'))};
 function mark(p,h){if(p==='batch-order.dc.html'||(p==='certificate-orders.dc.html'&&/(^|&)from=aq(&|$)/.test(h||'')))p='apostille-queue.dc.html';document.querySelectorAll('[data-p]').forEach(function(a){if(a.dataset.p===p&&a.closest('nav'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});document.title=(T[p]||'')+' — OfficialRecordsXpress'}
 /* Navigation: active item + URL hash update synchronously on click; content loads in the hidden frame, then cross-fades. */
-function go(p,push,hash){if(!T[p])p='dashboard.dc.html';if(p===page){mark(p,hash);if(hash)try{F[cur].contentWindow.location.hash=hash}catch(e){}else try{F[cur].contentWindow.postMessage({orxReset:1},'*')}catch(e){}return}page=p;mark(p,hash);dim.classList.remove('on');document.querySelector('aside').inert=false;if(push!==false)history.pushState(null,'','#'+p);
+function go(p,push,hash){if(!T[p])p='dashboard.dc.html';var same=p===page;if(same&&hash){mark(p,hash);try{F[cur].contentWindow.location.hash=hash}catch(e){}return}page=p;mark(p,hash);dim.classList.remove('on');document.querySelector('aside').inert=false;if(push!==false&&!same)history.pushState(null,'','#'+p);
  var id=++seq,next=F[1-cur],prev=F[cur];bar.classList.add('l');
  next.onload=function(){if(id!==seq)return;try{next.contentWindow.scrollTo(0,0)}catch(e){}
   next.classList.add('on');next.removeAttribute('aria-hidden');prev.classList.remove('on');prev.setAttribute('aria-hidden','true');cur=1-cur;bar.classList.remove('l');
@@ -117,6 +142,16 @@ var dim=document.getElementById('dim');window.addEventListener('message',functio
 dim.addEventListener('click',function(){try{F[cur].contentWindow.postMessage({orxDimClick:1},'*')}catch(x){}});
 window.addEventListener('popstate',function(){page=null;go(location.hash.slice(1),false)});
 document.addEventListener('keydown',function(e){if((e.metaKey||e.ctrlKey)&&e.shiftKey&&(e.code==='KeyP'||String(e.key).toLowerCase()==='p')){e.preventDefault();try{F[cur].contentWindow.postMessage({orxPreview:1},'*')}catch(x){}}},true);
+
+/* Phone drawer */
+var mopen=document.getElementById('mopen'),mscrim=document.getElementById('mscrim'),phone=window.matchMedia('(max-width:640px)');
+function drawer(o,focusBack){app.classList.toggle('mo',o);mopen.setAttribute('aria-expanded',String(o));if(o){tg.dataset.tip='Close menu';tg.setAttribute('aria-label','Close menu');setTimeout(function(){tg.focus()},30)}else{setC(app.classList.contains('c'),true);if(focusBack)mopen.focus()}}
+mopen.onclick=function(e){e.stopPropagation();drawer(true)};
+mscrim.onclick=function(){drawer(false,true)};
+tg.addEventListener('click',function(e){if(phone.matches){e.stopImmediatePropagation();drawer(false,true)}},true);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&app.classList.contains('mo')&&!menu.classList.contains('o'))drawer(false,true)});
+document.addEventListener('click',function(e){if(app.classList.contains('mo')&&e.target.closest('a[data-p]'))drawer(false)},true);
+if(phone.addEventListener)phone.addEventListener('change',function(){if(!phone.matches)drawer(false)});
 go(location.hash.slice(1)||'dashboard.dc.html',false);
 })();
 </script>

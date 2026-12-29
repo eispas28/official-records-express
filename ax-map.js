@@ -1,6 +1,9 @@
 (function(){
 const LIBS=[["https://unpkg.com/d3@7.9.0/dist/d3.min.js","sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i"],["https://unpkg.com/topojson-client@3.1.0/dist/topojson-client.min.js","sha384-Ukv1p/xTma6P4/2bY5KzWBw+ydSpXmhCMtyciIQVDJ1RmOxtCYNMF1uXT9T63H67"]];
-const load=([src,h])=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.integrity=h;s.crossOrigin='anonymous';s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+const LOCAL=['vendor/map/d3.min.js','vendor/map/topojson-client.min.js'],ATLAS='vendor/map/countries-110m.json',ATLAS_CDN='https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json';
+const tag=(src,h)=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;if(h){s.integrity=h;s.crossOrigin='anonymous'}s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+/* The map's libraries and country shapes ship with the project (vendor/map), so the map works without reaching a CDN; the CDN is only a fallback. */
+const load=([src,h],i)=>tag(new URL(LOCAL[i],document.baseURI).href).catch(()=>tag(src,h));
 let DATA={484:['Mexico',184,'#0B3387'],826:['United Kingdom',142,'#125DCB'],276:['Germany',97,'#2F78E0'],76:['Brazil',76,'#6FAFFF'],392:['Japan',58,'#6FAFFF']};
 const COL=['#0B3387','#125DCB','#2F78E0','#6FAFFF','#6FAFFF'];
 const read=()=>{const w=window.__axMapData;if(!w)return;DATA={};Object.entries(w).sort((a,b)=>b[1][1]-a[1][1]).forEach(([id,v],i)=>{DATA[id]=[v[0],v[1],COL[Math.min(i,4)]]})};
@@ -11,9 +14,9 @@ class AxMap extends HTMLElement{
   read();this._on=()=>{read();if(this._refill)this._refill()};window.addEventListener('ax-map-data',this._on);
   this.style.cssText='display:block;position:relative;border-radius:8px;overflow:hidden;background:#F7F7F8;min-height:140px;flex:1';
   try{
-   if(!window.d3)await load(LIBS[0]);
-   if(!window.topojson)await load(LIBS[1]);
-   const t=await (await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json')).json();
+   if(!window.d3)await load(LIBS[0],0);
+   if(!window.topojson)await load(LIBS[1],1);
+   let t;try{const r=await fetch(new URL(ATLAS,document.baseURI).href);if(!r.ok)throw 0;t=await r.json()}catch(x){t=await (await fetch(ATLAS_CDN)).json()}
    const f=topojson.feature(t,t.objects.countries).features.filter(d=>+d.id!==10);
    const W=300,H=185;
    const p=d3.geoNaturalEarth1().fitExtent([[4,4],[W-4,H-4]],{type:'FeatureCollection',features:f});

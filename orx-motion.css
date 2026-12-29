@@ -2,10 +2,11 @@
    Everything here is decoration on top of working controls. With
    "reduce motion" turned on, the animations are switched off (see bottom). */
 
-/* Tables: rows highlight on hover and while a control inside them has keyboard focus */
+/* Tables: rows get a light gray highlight on hover and while a control inside them has
+   keyboard focus (no tint is left behind after a mouse click) */
 tbody tr { transition: background-color .15s ease; }
-tbody tr:hover > td, tbody tr:hover > th { background-color: #F5F7F8; }
-tbody tr:focus-within > td, tbody tr:focus-within > th { background-color: #EEF5F5; }
+tbody tr:hover > td, tbody tr:hover > th { background-color: #F8F9FA; }
+tbody tr:has(:focus-visible) > td, tbody tr:has(:focus-visible) > th { background-color: #F8F9FA; }
 
 /* Sort arrows turn to their new direction when a column is re-sorted */
 th .bi-arrow-up, th .bi-arrow-down { display: inline-block; }
@@ -37,4 +38,18 @@ body.orx-loading #main-content tbody td:first-child::after { right: 30%; }
   tbody tr { transition: none; }
   th .bi-arrow-up, th .bi-arrow-down, button .bi-check2, .ax-toast > span:first-child { animation: none; }
   body.orx-loading #main-content tbody td::after { animation: none; background: #ECEEF1; }
+}
+
+/* Phones: stack two-column form rows, let tabs and segmented controls scroll sideways
+   instead of pushing the page wider, and keep full-bleed dividers inside the page padding. */
+@media (max-width:640px){
+  [style*="grid-template-columns: 16rem"]{grid-template-columns:minmax(0,1fr)!important;row-gap:12px!important}
+  [style*="minmax(22rem, 1fr)"]{grid-template-columns:minmax(0,1fr)!important}
+  [style*="margin: 24px -40px"]{margin-left:-14px!important;margin-right:-14px!important}
+  .ax-tabs{display:flex!important;max-width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .ax-tabs::-webkit-scrollbar,.ax-btn-group::-webkit-scrollbar{display:none}
+  .ax-tab{flex:0 0 auto}
+  .ax-btn-group{max-width:100%;overflow-x:auto;scrollbar-width:none}
+  .ax-btn-group-item{flex:0 0 auto}
+  h1{overflow-wrap:anywhere}
 }
